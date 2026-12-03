@@ -50,3 +50,46 @@ Working rule: the raw table (`raw_cafe_sales`) is never edited. All cleaning hap
 | Duplicate IDs | 0 | Nothing to do |
 
 **Next (Ticket 2):** profile Quantity, Price Per Unit, Total Spent and Transaction Date, then start cleaning.
+
+---
+
+## Ticket 2: Profiling numbers and dates
+
+### Numeric columns
+| Column | Unusable (blank / ERROR / UNKNOWN) | Valid range | Check |
+|---|---|---|---|
+| Quantity | 479 | 1–5 | No zero, negative or extreme values |
+| Price Per Unit | 533 | £1.00–£5.00 (6 prices) | No impossible prices |
+| Total Spent | 502 | £1–£25 | Max matches 5 × £5 = £25 |
+
+- Columns are stored as text, so values were converted with `CAST(... AS REAL)` before using MIN/MAX. Text sorting would put '10' before '5'.
+- Note: my first Total Spent check returned a minimum of 0. Junk values had slipped through because I joined `!=` conditions with `OR`, which lets every row pass. I fixed it with `NOT IN ('', 'ERROR', 'UNKNOWN')`.
+
+### Transaction Date
+- 460 unusable values
+- Range: **2023-01-01 to 2023-12-31**, one full year with no future or out-of-range dates. Dates in `YYYY-MM-DD` format sort correctly as text, so no conversion was needed.
+
+### Recovery rule 1: each item has one fixed price
+`GROUP BY Item, "Price Per Unit"` showed every item always has the same price:
+
+| Price | Item | Can a missing Item be recovered from price? |
+|---|---|---|
+| £1.00 | Cookie | Yes |
+| £1.50 | Tea | Yes |
+| £2.00 | Coffee | Yes |
+| £5.00 | Salad | Yes |
+| £3.00 | Cake or Juice | No (shared) |
+| £4.00 | Sandwich or Smoothie | No (shared) |
+
+### Recovery rule 2: Quantity × Price = Total Spent
+- Checked every row where all three values are valid: **0 mismatches**.
+- So any one missing value can be calculated from the other two (Total = Qty × Price, Price = Total ÷ Qty, Qty = Total ÷ Price).
+- The rules chain: a recovered price can then recover a missing item using rule 1.
+
+### Plan for Ticket 3 (cleaning)
+1. Create a working copy of the raw table
+2. Standardise all junk values ('', ERROR, UNKNOWN) to NULL
+3. Recover missing Quantity / Price / Total using rule 2
+4. Recover missing Items from unique prices using rule 1
+5. Label remaining missing Payment Method and Location as 'Unknown'
+6. Decide what to do with rows that still can't be fixed, and record the before/after counts
