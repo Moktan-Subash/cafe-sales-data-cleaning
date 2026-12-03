@@ -21,14 +21,14 @@ SELECT COUNT (*) FROM raw_cafe_sales WHERE Item IS NULL or Item='';
 
 
 --Q4: Error and unknown
-SELECT COUNT (*) FROM raw_cafe_sales WHERE Item ='UNKNOWN' or Item ="ERROR" OR Item=''; 
+SELECT COUNT (*) FROM raw_cafe_sales WHERE Item ='UNKNOWN' or Item ='ERROR' OR Item=''; 
 
 --Q5: junkies in payment method and location
 SELECT DISTINCT  "Payment Method" FROM raw_cafe_sales;
-SELECT  COUNT(*) FROM raw_cafe_sales WHERE "Payment Method" ="UNKNOWN" or "Payment Method" ="ERROR" or "Payment Method" ='';
+SELECT  COUNT(*) FROM raw_cafe_sales WHERE "Payment Method" ='UNKNOWN' or "Payment Method" ='ERROR' or "Payment Method" ='';
 SELECT  COUNT(*) FROM raw_cafe_sales WHERE "Payment Method" ='';
 SELECT DISTINCT  "Location" from raw_cafe_sales;
-SELECT COUNT (*) FROM  raw_cafe_sales WHERE Location="UNKNOWN" or Location = "ERROR" or Location  IS NULL or Location = ''; 
+SELECT COUNT (*) FROM  raw_cafe_sales WHERE Location='UNKNOWN' or Location = 'ERROR' or Location  IS NULL or Location = ''; 
 
 SELECT COUNT (*) FROM  raw_cafe_sales WHERE  Location='' or Location IS NULL; 
 
