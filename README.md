@@ -56,9 +56,27 @@ Ticket 4: Validation ✅
 - Built the final table cafe_sales_final with proper data types (INTEGER, REAL, DATE) and clean column names
 
 
-Next: Ticket 5, analysis.
+Ticket 5: Analysis ✅
 
 
-Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types), data profiling, documenting cleaning decisions
+- Headline KPIs: 9,974 transactions, £89,042 revenue, £8.93 average order value (about 3 items per order)
+- Coffee is the most popular item but only 6th by revenue. Salad brings in 21% of all revenue.
+- Sales are flat across the year: February only looks lowest because it has fewer days (compared per day)
+- Tuesday is the quietest day but has the highest spend per order
 
-Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, cleaning_log.md (detailed findings and reasoning)
+
+Top 3 recommendations:
+1. Run a targeted offer to bring in new customers on Tuesday (quietest day, highest spend per order), and test it for 4 weeks
+2. Offer a £1 cookie with every order. Even 1 in 3 customers saying yes would add about 3.7% revenue (~£3,300 a year).
+3. Keep Salad prominent and in stock, and use Coffee as a hook in bundle deals
+
+
+Full details: analysis_findings.md
+
+
+Next: Ticket 6, Tableau dashboard.
+
+
+Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types, AVG, ORDER BY, strftime), data analysis, writing business recommendations, data profiling, documenting cleaning decisions
+
+Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, 05_analysis.sql, cleaning_log.md (cleaning steps and reasoning), analysis_findings.md (analysis and recommendations)
