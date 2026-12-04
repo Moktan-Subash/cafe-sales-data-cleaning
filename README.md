@@ -31,9 +31,20 @@ Ticket 2: Profiling numbers and dates ✅
 Key decision: instead of deleting incomplete rows, use these rules to calculate missing numbers and recover missing items where the price is unique.
 
 
-Next: Ticket 3, the actual cleaning.
+Ticket 3: Cleaning ✅
 
 
-Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST), data profiling, documenting cleaning decisions
+- Worked on a copy of the data, checking every UPDATE and DELETE with a matching SELECT count first
+- Standardised all junk values (blank, ERROR, UNKNOWN) to NULL
+- Recovered 1,951 missing values using the two business rules, instead of deleting them
+- Labelled items with shared prices as "Juice/Cake" or "Sandwich/Smoothie", and missing payment methods and locations as "Unknown"
+- Deleted only 26 rows (0.26%) that had no quantity or total. Kept 460 rows with missing dates for revenue totals.
+- Result: 9,974 clean rows, exported as cafe_sales_clean.csv
 
-Files: 01_profiling.sql, 02_profiling_numbers.sql, cleaning_log.md (detailed findings and reasoning)
+
+Next: Ticket 4, validating the cleaning.
+
+
+Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN), data profiling, documenting cleaning decisions
+
+Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, cafe_sales_clean.csv, cleaning_log.md (detailed findings and reasoning)
