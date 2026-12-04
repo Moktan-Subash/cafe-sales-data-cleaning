@@ -93,3 +93,57 @@ Working rule: the raw table (`raw_cafe_sales`) is never edited. All cleaning hap
 4. Recover missing Items from unique prices using rule 1
 5. Label remaining missing Payment Method and Location as 'Unknown'
 6. Decide what to do with rows that still can't be fixed, and record the before/after counts
+
+---
+
+## Ticket 3: Cleaning
+
+Script: `03_cleaning.sql`. All changes were made on a working copy (`clean_cafe_sales`), so the raw table stayed untouched. Before every UPDATE or DELETE, I ran a `SELECT COUNT(*)` with the same WHERE and checked that the number of changed rows matched.
+
+### Step 1: Standardise junk to NULL
+Every `''`, `ERROR` and `UNKNOWN` value was set to NULL, so "missing" has one meaning. Updated rows matched the profiling counts exactly (Item 969, Quantity 479, Price 533, Total 502, Payment 3,178, Location 3,961, Date 460). A follow-up check found 0 junk values left.
+
+### Step 2: Recover numbers (rule 2: Quantity × Price = Total)
+Where exactly one of the three was missing, it was calculated from the other two:
+
+| Column | Recovered |
+|---|---|
+| Quantity (Total ÷ Price) | 441 |
+| Price Per Unit (Total ÷ Quantity) | 495 |
+| Total Spent (Quantity × Price) | 462 |
+
+### Step 3: Recover Price from Item (rule 1)
+Each item has one fixed price, so missing prices were filled from the item with `CASE`: **32 recovered**.
+
+### Step 4: Recover Item from a unique price (rule 1, reversed)
+Only possible for prices that belong to one item (£1 Cookie, £1.50 Tea, £2 Coffee, £5 Salad): **489 recovered**. Missing items fell from 969 to 480.
+
+### Step 5: Second maths pass
+The new prices from Step 3 left some rows with only one missing number, so rule 2 ran again: **15 quantities and 17 totals recovered**.
+
+### Step 6: Decisions on what was left
+| Issue | Decision | Reason |
+|---|---|---|
+| 26 rows still missing Quantity or Total | **Deleted** (0.26%) | No revenue can be calculated, and item and price were also missing |
+| 474 items with a shared price | Labelled `Juice/Cake` (247) and `Sandwich/Smoothie` (227) | Keeps the revenue and the partial information. Guessing one item would invent sales. |
+| Payment Method missing | Labelled `Unknown` (3,168) | Rest of the row is valid. Excluded only from payment analysis. |
+| Location missing | Labelled `Unknown` (3,952) | Same reason |
+| Transaction Date missing | **Kept as NULL** (460) | Included in totals, excluded from time-based analysis. No other column can recover a date. |
+
+Deleting the 26 rows first also removed the 6 rows that had no price at all, so every remaining missing item had a £3 or £4 price.
+
+Labels use consistent capitalisation (`'Unknown'`, not `'UNKNOWN'`), so a deliberate label can't be confused with the original junk value.
+
+### Result
+| | Before | After |
+|---|---|---|
+| Rows | 10,000 | **9,974** |
+| Missing Item | 969 | 0 (489 recovered, 474 labelled) |
+| Missing Quantity / Price / Total | 479 / 533 / 502 | 0 / 0 / 0 |
+| Missing Payment Method | 3,178 | 0 (labelled 'Unknown') |
+| Missing Location | 3,961 | 0 (labelled 'Unknown') |
+| Missing Transaction Date | 460 | 460 (kept on purpose) |
+
+**1,951 values recovered using business rules instead of being deleted.** The clean table is exported as `cafe_sales_clean.csv`.
+
+**Next (Ticket 4):** validate the cleaning (re-check counts, the maths rule and item prices) and convert columns to proper data types.
