@@ -6,6 +6,11 @@ Café Sales Data Cleaning (SQL)
 A hands-on project where I clean a messy café sales dataset (10,000 transactions from Kaggle) using SQL in DBeaver + SQLite. 
 
 
+🏆 Headline: cleaning recovered £4,278.50 of sales (about 5% of revenue) that would have been missed by simply ignoring the bad rows.
+
+⚠️ Note: this is a synthetic (artificially generated) Kaggle dataset. Payment methods and locations are split almost perfectly evenly, which real cafés never are, so patterns may not reflect real customer behaviour.
+
+
 Ticket 1: Profiling ✅
 
 
@@ -42,9 +47,18 @@ Ticket 3: Cleaning ✅
 - Result: 9,974 clean rows, exported as cafe_sales_clean.csv
 
 
-Next: Ticket 4, validating the cleaning.
+Ticket 4: Validation ✅
 
 
-Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN), data profiling, documenting cleaning decisions
+- Ran 7 checks on the cleaned data, and all passed: row count reconciles (10,000 − 26 = 9,974), only dates have gaps, no invalid values, sensible ranges, and Quantity × Price = Total on every row
+- Found and fixed a hidden format bug: Cookie's price was stored as both "1" and "1.0", which would have split it into two groups in reports
+- Measured the value of cleaning: £89,042 revenue vs £84,763.50 if the bad rows were ignored, so +£4,278.50 (+5%)
+- Built the final table cafe_sales_final with proper data types (INTEGER, REAL, DATE) and clean column names
 
-Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, cafe_sales_clean.csv, cleaning_log.md (detailed findings and reasoning)
+
+Next: Ticket 5, analysis.
+
+
+Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types), data profiling, documenting cleaning decisions
+
+Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, cleaning_log.md (detailed findings and reasoning)
