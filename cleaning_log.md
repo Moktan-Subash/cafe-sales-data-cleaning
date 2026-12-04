@@ -146,4 +146,39 @@ Labels use consistent capitalisation (`'Unknown'`, not `'UNKNOWN'`), so a delibe
 
 **1,951 values recovered using business rules instead of being deleted.** The clean table is exported as `cafe_sales_clean.csv`.
 
-**Next (Ticket 4):** validate the cleaning (re-check counts, the maths rule and item prices) and convert columns to proper data types.
+
+---
+
+## Ticket 4: Validation
+
+Script: `04_validation.sql`. Seven checks to prove the cleaning was correct before any analysis is built on it.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Row count reconciles | ✅ 9,974 = 10,000 − 26 deleted |
+| 2 | NULLs | ✅ Only Transaction Date has NULLs (460, kept on purpose) |
+| 3 | Valid values | ✅ Item has exactly 10 values (8 items + 2 labels), Payment Method 4, Location 3. Each column's counts sum to 9,974. No typos, casing differences or leftover junk. |
+| 4 | Ranges | ✅ Quantity 1–5, Price £1–£5, Total £1–£25, dates 2023-01-01 to 2023-12-31. The ~1,400 calculated values created no impossible numbers. |
+| 5 | Business rules | ✅ Quantity × Price = Total on all 9,974 rows (0 mismatches). Each item has exactly one price. |
+| 6 | Revenue impact | ✅ See headline below |
+| 7 | Data types | ✅ Final table `cafe_sales_final` with proper types and snake_case column names |
+
+### Issue found and fixed during validation
+Grouping by item and price showed **Cookie twice**: `'1'` (6 rows) and `'1.0'` (1,205 rows). The value was the same (£1), but stored in two text formats, because one line of the cleaning `CASE` used `1` instead of `1.0`. Calculations were unaffected, but it would have split Cookie in any grouping by price and made filters miss rows. Rebuilding the table with `price_per_unit` as a proper `REAL` type fixed it, and re-running the check confirmed Cookie appears once.
+
+### 🏆 Headline: revenue recovered by cleaning
+| | Revenue |
+|---|---|
+| Raw data, valid totals only (what you'd get by ignoring bad rows) | £84,763.50 |
+| Cleaned data | **£89,042.00** |
+| **Recovered** | **£4,278.50 (+5.0%)** |
+
+> **Cleaning recovered £4,278.50 of sales (about 5%) that would otherwise have been missing from the café's revenue.** For a real business, a 5% understatement could change decisions about staffing, stock, or whether a month was profitable.
+
+### ⚠️ Note: synthetic dataset
+Payment methods split almost perfectly evenly (Cash 2,254 / Credit Card 2,268 / Digital Wallet 2,284), and so do locations (In-store 3,006 / Takeaway 3,016). Real cafés are never this balanced. This dataset was artificially generated for cleaning practice, so **patterns in later analysis may not reflect real customer behaviour**.
+
+### Final table
+`cafe_sales_final` (9,974 rows), with columns `transaction_id`, `item`, `quantity` (INTEGER), `price_per_unit` (REAL), `total_spent` (REAL), `payment_method`, `location`, `transaction_date` (DATE). Exported as `cafe_sales_final.csv` for the dashboard.
+
+**Next (Ticket 5):** analysis on `cafe_sales_final`.
