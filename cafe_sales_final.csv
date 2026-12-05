@@ -1,4 +1,4 @@
-"transastion_id","item","quantity","Price_per_unit","total_spent","Payment_method","location","trasaction_Date"
+"transaction_id","item","quantity","price_per_unit","total_spent","payment_method","location","transaction_date"
 TXN_1961373,Coffee,2,2.0,4.0,Credit Card,Takeaway,"2023-09-08"
 TXN_4977031,Cake,4,3.0,12.0,Cash,In-store,"2023-05-16"
 TXN_4271903,Cookie,4,1.0,4.0,Credit Card,In-store,"2023-07-19"
