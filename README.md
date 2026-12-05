@@ -8,6 +8,8 @@ A hands-on project where I clean a messy café sales dataset (10,000 transaction
 
 🏆 Headline: cleaning recovered £4,278.50 of sales (about 5% of revenue) that would have been missed by simply ignoring the bad rows.
 
+📊 Interactive dashboard (Tableau Public): https://public.tableau.com/app/profile/subash.tamang7485/viz/CafeSales2023-SQLcleaningandanalysis/CafSales2023whatthedatatellstheowner
+
 ⚠️ Note: this is a synthetic (artificially generated) Kaggle dataset. Payment methods and locations are split almost perfectly evenly, which real cafés never are, so patterns may not reflect real customer behaviour.
 
 
@@ -74,9 +76,21 @@ Top 3 recommendations:
 Full details: analysis_findings.md
 
 
-Next: Ticket 6, Tableau dashboard.
+Ticket 6: Dashboard ✅
 
 
-Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types, AVG, ORDER BY, strftime), data analysis, writing business recommendations, data profiling, documenting cleaning decisions
+- Built an interactive dashboard in Tableau Public from the cleaned data (cafe_sales_final.csv)
+- 3 KPI cards (revenue, transactions, average order value), plus revenue by item, monthly trend and transactions by weekday
+- Used calculated fields (Tableau's version of CASE WHEN) to highlight the key bar in each chart, with titles that state the finding
+- Bar charts start at zero, so small differences aren't exaggerated. The monthly chart excludes the 460 transactions with no date.
+
+
+View it here: https://public.tableau.com/app/profile/subash.tamang7485/viz/CafeSales2023-SQLcleaningandanalysis/CafSales2023whatthedatatellstheowner
+
+
+Next: Ticket 7, one-page report for the café owner.
+
+
+Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types, AVG, ORDER BY, strftime), data analysis, writing business recommendations, Tableau dashboards, data profiling, documenting cleaning decisions
 
 Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, 05_analysis.sql, cleaning_log.md (cleaning steps and reasoning), analysis_findings.md (analysis and recommendations)
