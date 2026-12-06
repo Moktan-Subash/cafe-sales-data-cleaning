@@ -88,9 +88,15 @@ Ticket 6: Dashboard ✅
 View it here: https://public.tableau.com/app/profile/subash.tamang7485/viz/CafeSales2023-SQLcleaningandanalysis/CafSales2023whatthedatatellstheowner
 
 
-Next: Ticket 7, one-page report for the café owner.
+Ticket 7: Report for the owner ✅
+
+Wrote a one-page report in plain English for a café owner: the headline, three actions with realistic £ impact, key numbers and the synthetic-data caveat.
+
+📄 Read it here: [owner_report.md](owner_report.md)
+
+Next: Power BI version of the dashboard, then Project 2.
 
 
 Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types, AVG, ORDER BY, strftime), data analysis, writing business recommendations, Tableau dashboards, data profiling, documenting cleaning decisions
 
-Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, 05_analysis.sql, cleaning_log.md (cleaning steps and reasoning), analysis_findings.md (analysis and recommendations)
+Files: 01_profiling.sql, 02_profiling_numbers.sql, 03_cleaning.sql, 04_validation.sql, cafe_sales_clean.csv, cafe_sales_final.csv, 05_analysis.sql, cleaning_log.md (cleaning steps and reasoning), analysis_findings.md (analysis and recommendations), owner_report.md (one-page report for the café owner)
