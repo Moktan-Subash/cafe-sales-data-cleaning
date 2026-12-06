@@ -94,7 +94,7 @@ Wrote a one-page report in plain English for a café owner: the headline, three 
 
 📄 Read it here: [owner_report.md](owner_report.md)
 
-Next: Power BI version of the dashboard, then Project 2.
+
 
 
 Skills: SQL (COUNT, DISTINCT, WHERE, IN, NOT IN, GROUP BY, HAVING, MIN/MAX, CAST, CREATE TABLE AS, UPDATE, DELETE, CASE WHEN, SUM, INSERT INTO ... SELECT, data types, AVG, ORDER BY, strftime), data analysis, writing business recommendations, Tableau dashboards, data profiling, documenting cleaning decisions
